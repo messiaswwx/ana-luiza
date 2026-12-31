@@ -118,14 +118,28 @@ function updateMusicUI(isPlaying) {
 updateMusicUI(false);
 audio.volume = 0.85;
 
-function toggleMusic() {
-  if (audio.paused) {
-    audio.play().then(() => updateMusicUI(true)).catch(() => {});
-  } else {
-    audio.pause();
-    updateMusicUI(false);
-  }
+audio.addEventListener('playing', () => updateMusicUI(true));
+audio.addEventListener('pause', () => updateMusicUI(false));
+
+function playMusic() {
+  audio.play().catch(error => {
+    if (error.name === 'NotAllowedError') {
+      document.addEventListener('click', startOnFirstTap, { once: true });
+    }
+  });
 }
+
+function startOnFirstTap(event) {
+  if (event.target.closest('#hero-play-btn, #floating-play-btn, #toggle-yt-btn')) return;
+  if (audio.paused) playMusic();
+}
+
+function toggleMusic() {
+  if (audio.paused) playMusic();
+  else audio.pause();
+}
+
+playMusic();
 
 heroPlayBtn.addEventListener('click', toggleMusic);
 floatingPlayBtn.addEventListener('click', toggleMusic);
