@@ -1562,3 +1562,24 @@ figcaption {color:#ffe8dc}
 .envelope-locked-banner {background:#30212a;color:#f4e3df}
 .envelope-box {background:linear-gradient(145deg,#594034,#33212c);border-color:#dcae6480}
 .envelope-box .envelope-text,.envelope-box .envelope-letter {color:#ffebd0}
+
+/* Caixa de comentário do versículo */
+.scripture-note-box {
+  background:linear-gradient(145deg,#34202b,#281722);
+  border:1px solid #dcae6466;
+  color:#f6e3dc;
+  box-shadow:0 10px 30px #08040b55;
+}
+.scripture-note-box strong {
+  color:#f4c978;
+}
+.scripture-highlight {
+  background:linear-gradient(120deg,#854158,#674047);
+  color:#fff1e9;
+  border-bottom-color:#f4c978;
+}
+.scripture-highlight:hover,
+.scripture-highlight.active {
+  background:linear-gradient(120deg,#a62e50,#783149);
+  color:#fff9f4;
+}
