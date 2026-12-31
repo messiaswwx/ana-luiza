@@ -1457,3 +1457,108 @@ header {
 summary:hover .letter-prompt {background:#ac1942}
 .close-label, details[open] .open-label {display:none}
 details[open] .close-label {display:inline}
+
+/* Tema noturno romântico */
+:root {
+  --bg-ivory:#180d16;
+  --bg-cream:#281522;
+  --bg-warm:#321827;
+  --rose-soft:#572436;
+  --rose-deep:#ef7897;
+  --rose-dark:#ffd0dc;
+  --gold-light:#f4d18e;
+  --gold-main:#dcae64;
+  --gold-deep:#f1d394;
+  --sage-soft:#334039;
+  --sage-main:#a7c5ad;
+  --sea-soft:#263b3b;
+  --text-dark:#fff0ec;
+  --text-muted:#e2c9cd;
+  --text-light:#c5aab2;
+  --white:#fff9f4;
+  --shadow-soft:0 16px 42px #08040b66;
+  --shadow-card:0 18px 48px #08040b80;
+  --shadow-gold:0 10px 30px #c59b5f35;
+}
+html,body {
+  color:var(--text-dark);
+  background:#180d16;
+}
+body {
+  background:
+    radial-gradient(ellipse at 86% 35%,#542033cc,transparent 48%),
+    radial-gradient(ellipse at 8% 78%,#26342dcc,transparent 42%),
+    linear-gradient(145deg,#180d16,#21101d 52%,#180d16);
+  background-attachment:fixed;
+}
+header {
+  border-color:#f4d18e35;
+  background:linear-gradient(90deg,transparent,#1d101beF 14% 86%,transparent);
+}
+nav a,#motion {color:#f7d8df}
+nav a:hover,#motion:hover {color:#f4c978}
+.monogram,.monogram i,.hand,.signature {color:#f4c978}
+h1,.section-title,.memory-title {color:#ffe2e8}
+.dedication p,.section-desc,.memory-content p,.timeline-desc {color:#e2c9cd}
+.stroke,.doodle,.rays {stroke:#f1839f}
+.divider {color:#f4c978}
+.divider::before,.divider::after {background:#d99b6e66}
+.snapshot {
+  background:#33202a;
+  box-shadow:0 24px 54px #08040b88,0 0 0 1px #f4d18e44;
+}
+figcaption {color:#ffe8dc}
+#kiss {-webkit-text-stroke:4px #33202a}
+.scripture-card,.quiz-card,.featured-song-card {
+  color:var(--text-dark);
+  background:linear-gradient(145deg,#30202a,#241620);
+  border-color:#dcae644d;
+  box-shadow:0 20px 60px #08040b66;
+}
+.scripture-card p,.quiz-card p,.featured-song-card p {color:var(--text-muted)}
+.memory-card {color:var(--text-dark)}
+.keepsakes details {
+  color:var(--text-dark);
+  background:linear-gradient(155deg,#34222d,#241620);
+  border:1px solid #dcae644d;
+  box-shadow:0 18px 44px #08040b66;
+}
+.keepsakes summary,.keepsakes p {color:#f6dfe4}
+.keepsakes summary::after {color:#f0809c}
+#floating-play-btn {
+  border-color:#ef789780;
+  background:#281522;
+  color:#ffe2e8;
+}
+#floating-play-btn[aria-pressed=true],#floating-play-btn:hover {
+  background:#a62e50;
+  color:#fff9f4;
+}
+.btn-primary {
+  background:linear-gradient(135deg,#a62e50,#71223c);
+  color:#fff9f4;
+  box-shadow:0 10px 25px #08040b66;
+}
+.btn-primary:hover {background:linear-gradient(135deg,#c23e61,#8c2947)}
+#sky.active span {color:#ff91ad}
+.timeline-box,.quiz-option-btn,.letter-paper {
+  color:var(--text-dark);
+}
+.letter-paper {
+  background:linear-gradient(180deg,#35242a,#291923);
+  border-color:#dcae6470;
+  box-shadow:0 25px 70px #08040b88,inset 0 0 0 8px #fff1;
+}
+.letter-paper p,.letter-body,.letter-header {color:#f4e3df}
+.letter-highlight-quote {background:#f4d18e16;color:#ffe3b2}
+#motion[aria-pressed=true] {color:#f4c978}
+@media(max-width:760px) {
+  header {background:#1d101bf2}
+}
+.quiz-option-btn.correct {background:#274238;color:#e5f5e7}
+.quiz-option-btn.wrong {background:#512536;color:#ffe2e8}
+.quiz-feedback.success {background:#203b31;color:#e3f2e4}
+.quiz-feedback.retry {background:#512536;color:#ffe2e8}
+.envelope-locked-banner {background:#30212a;color:#f4e3df}
+.envelope-box {background:linear-gradient(145deg,#594034,#33212c);border-color:#dcae6480}
+.envelope-box .envelope-text,.envelope-box .envelope-letter {color:#ffebd0}
