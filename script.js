@@ -8,8 +8,7 @@ function setHearts(enabled) {
   motion.setAttribute('aria-pressed', String(enabled));
   motion.title = enabled ? 'Pausar corações' : 'Ativar corações';
 }
-setHearts(!reducedMotion.matches);
-reducedMotion.addEventListener('change', () => setHearts(!reducedMotion.matches));
+setHearts(true);
 motion.addEventListener('click', () => {
   setHearts(!heartsEnabled);
   const box = motion.getBoundingClientRect();

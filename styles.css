@@ -1425,3 +1425,7 @@ header {
   header,.featured-song-card,.lightbox {backdrop-filter:none}
   header {background:#fff7f3f5}
 }
+@media (prefers-reduced-motion: reduce) {
+  #sky.active span {animation-duration:24s!important}
+  #sky span:nth-child(n+13) {display:none}
+}
