@@ -1429,3 +1429,31 @@ header {
   #sky.active span {animation-duration:24s!important}
   #sky span:nth-child(n+13) {display:none}
 }
+
+.letter-photo {
+  display:block;
+  position:relative;
+}
+.letter-prompt {
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:max-content;
+  max-width:94%;
+  min-height:44px;
+  padding:9px 14px;
+  border:1px solid #ffffffaa;
+  border-radius:32px;
+  background:#92183bee;
+  color:white;
+  font:600 13px/1.35 var(--font-sans);
+  box-shadow:0 3px 12px #41071a40;
+}
+summary:hover .letter-prompt {background:#ac1942}
+.close-label, details[open] .open-label {display:none}
+details[open] .close-label {display:inline}
