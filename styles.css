@@ -1583,3 +1583,19 @@ figcaption {color:#ffe8dc}
   background:linear-gradient(120deg,#a62e50,#783149);
   color:#fff9f4;
 }
+
+/* Cartões da linha do tempo no tema escuro */
+.timeline-box {
+  background:linear-gradient(145deg,#34202b,#281722);
+  border:1px solid #dcae6455;
+  box-shadow:0 16px 42px #08040b66;
+}
+.timeline-date {color:#f4c978}
+.timeline-heading {color:#ffe2e8}
+.timeline-desc {color:#f0dce0}
+.timeline-dot {
+  background:#281722;
+  color:#ffe2a5;
+  border-color:#dcae64;
+  box-shadow:0 4px 16px #08040b99;
+}
