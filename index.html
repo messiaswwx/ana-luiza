@@ -9,173 +9,64 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="locked">
-
-  <!-- Canvas de Partículas Românticas & Luz Dourada -->
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- Áudio Nativo ("Cheiro de Mar - José Jr") -->
-  <audio id="bg-audio" src="assets/cheiro-de-mar.m4a" preload="auto" loop></audio>
-
-  <!-- =========================================================
-       TELA DE BOAS-VINDAS (SPLASH OVERLAY)
-       ========================================================= -->
-  <div class="welcome-overlay" id="welcome-overlay">
-    <div class="welcome-card">
-      <div class="welcome-emblem" aria-hidden="true">
-        <!-- Cruz delicada com ramos de oliveira -->
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v18" />
-          <path d="M7 8h10" />
-          <path d="M8 17c-2-1-3-3-3-5" />
-          <path d="M16 17c2-1 3-3 3-5" />
-        </svg>
-      </div>
-      <span class="welcome-badge">Feito com amor &amp; oração</span>
-      <h1 class="welcome-title">
-        Para você,
-        <span>Ana Luiza</span>
-      </h1>
-      <p class="welcome-quote">
-        “E com suas mãos segurando as minhas, e os nossos pés firmados sobre a Rocha, então prosseguiremos...”
-      </p>
-      <button class="btn-primary" id="start-journey-btn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-        Entrar &amp; Tocar Nossa Música
-      </button>
-      <p class="welcome-hint">Coloque o som e aproveite cada detalhe ✨</p>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       BARRA FLUTUANTE DE MÚSICA
-       ========================================================= -->
-  <div class="music-floating-bar" id="music-floating-bar">
-    <img src="assets/capa-musica.jpg" alt="Capa Cheiro de Mar" class="music-disc" id="floating-disc" />
-    <div class="music-info">
-      <span class="music-title">Cheiro de Mar</span>
-      <span class="music-artist">José Jr • Nossa Trilha</span>
-    </div>
-    <button class="music-btn" id="floating-play-btn" title="Pausar / Tocar música">
-      <svg id="floating-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M8 5v14l11-7z"/>
-      </svg>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <audio id="bg-audio" src="assets/cheiro-de-mar.m4a" preload="metadata" loop></audio>
+  <header>
+    <a class="monogram" href="#topo" aria-label="Gabriel e Ana Luiza">G <i>♥</i> A</a>
+    <nav><a href="#momentos">Memórias</a><a href="#linha-do-tempo">Nossa história</a><a href="#quiz-section">Quiz</a><a href="#carta-section">A carta</a></nav>
+    <button id="floating-play-btn" aria-pressed="false">
+      <svg id="floating-play-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"></svg>
+      Nossa música
     </button>
-  </div>
-
-  <!-- =========================================================
-       CONTEÚDO PRINCIPAL DA PÁGINA
-       ========================================================= -->
+  </header>
   <main class="page-wrapper">
-
-    <!-- 1. HERO + PLAYER PRINCIPAL -->
-    <section class="hero" id="topo">
-      <div class="hero-ornament" aria-hidden="true">
-        <svg width="56" height="28" viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="1.3">
-          <path d="M30 2v26M22 10h16" />
-          <path d="M4 22c8-2 14-8 18-14" stroke-opacity="0.6"/>
-          <path d="M56 22c-8-2-14-8-18-14" stroke-opacity="0.6"/>
-        </svg>
+    <section id="topo">
+      <div class="dedication">
+        <span class="hand">Para você,</span>
+        <h1>Ana Luiza</h1>
+        <svg class="stroke" viewBox="0 0 300 23" aria-hidden="true"><path d="M3 19 Q120 -5 294 11 Q190 5 129 18"/></svg>
+        <p>Desde a Festa da Colheita, Deus foi escrevendo a nossa história. E de todas as partes dela, a minha favorita é ver você sorrir.</p>
+        <a class="btn-primary" href="#momentos">♥ &nbsp; Reviver nossas memórias</a>
+        <div class="signature">Com amor, Gabriel</div>
       </div>
-
-      <div class="hero-tag">
-        <span>✝</span> Um presente especial para o seu coração
-      </div>
-
-      <h2 class="hero-title">
-        Nossa História Escrita por Deus,
-        <span class="script-name">Ana Luiza</span>
-      </h2>
-
-      <p class="hero-subtitle">
-        Preparei este cantinho para celebrar a sua vida, a sua fé linda em Jesus e cada memória inesquecível que já vivemos juntos desde a Festa da Colheita.
-      </p>
-
-      <!-- Card Player "Cheiro de Mar - José Jr" -->
-      <div class="featured-song-card">
-        <div class="song-top">
-          <div class="song-cover-wrap">
-            <img src="assets/capa-musica.jpg" alt="Cheiro de Mar - José Jr" class="song-cover" />
-            <span class="song-Wave-badge">♪ Tocando</span>
-          </div>
-          <div class="song-details">
-            <span class="song-label">A Música Que Lembra Nós Dois</span>
-            <h3 class="song-name">Cheiro de Mar</h3>
-            <p class="song-author">José Jr</p>
-          </div>
-          <button class="music-btn" id="hero-play-btn" aria-label="Tocar ou pausar">
-            <svg id="hero-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="song-controls">
-          <div class="progress-container" id="progress-container">
-            <div class="progress-bar" id="progress-bar"></div>
-          </div>
-          <div class="time-row">
-            <span id="current-time">0:00</span>
-            <span id="duration-time">5:49</span>
-          </div>
-        </div>
-
-        <div class="song-lyric-ticker" id="lyric-ticker">
-          “O nosso amor tem cheiro de mar, tem tons de verde água sem fim...”
-        </div>
-
-        <div class="yt-toggle-row">
-          <button type="button" class="btn-link-subtle" id="toggle-yt-btn">
-            🎬 Ver vídeo completo com letra (YouTube)
-          </button>
-        </div>
-
-        <div class="yt-embed-box" id="yt-embed-box">
-          <iframe id="yt-iframe" width="100%" height="220" src="" title="Cheiro de Mar - José Jr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-
-      <a href="#versiculo" class="scroll-indicator">
-        <span>Role para ver nossa jornada</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 9l6 6 6-6"/>
-        </svg>
-      </a>
+      <figure class="snapshot">
+        <img src="assets/foto5.jpg" alt="Ana Luiza e Gabriel juntinhos">
+        <figcaption aria-live="polite">Meu lugar favorito é pertinho de você.</figcaption>
+        <button id="kiss" aria-label="Revelar outro bilhete de amor">♥</button>
+        <svg class="doodle" viewBox="0 0 135 140" aria-hidden="true"><path d="M4 136 Q82 111 88 57 C96 -7 45 8 58 46 C23 -4 -6 46 71 73 Q102 84 130 49 M97 21l11 -14 M108 36l20 -7"/></svg>
+        <svg class="rays" viewBox="0 0 60 65" aria-hidden="true"><path d="M47 32L36 5 M34 44L6 28 M32 56L10 59"/></svg>
+      </figure>
     </section>
-
-    <!-- 2. VERSÍCULO BÍBLICO (1 CORÍNTIOS 13:4-7) -->
-    <section class="section" id="versiculo">
-      <div class="section-header">
-        <span class="section-tag">A Base de Tudo</span>
-        <h2 class="section-title">A Palavra que Define o Amor</h2>
-        <p class="section-desc">Toque nas partes destacadas do versículo para ver como eu enxergo esse amor em nós dois.</p>
-      </div>
-
-      <div class="scripture-card">
-        <p class="scripture-verse">
-          “<span class="scripture-highlight active" data-note="Desde quando você começou a orar por mim em silêncio, Deus já ensinava a gente a esperar o tempo certo dEle com paciência e doçura.">O amor é paciente, o amor é bondoso</span>. Não inveja, não se vangloria, não se orgulha.
-          <span class="scripture-highlight" data-note="O jeito que você cuida das pessoas que você ama e espalha bondade por onde passa mostra a beleza de Cristo em você.">Não maltrata, não procura seus interesses</span>, não se ira facilmente, não guarda rancor.
-          O amor não se alegra com a injustiça, mas <span class="scripture-highlight" data-note="Servir a Jesus todos os dias ao seu lado na igreja e caminhar na verdade dEle é a maior alegria da minha vida.">se alegra com a verdade</span>.
-          <span class="scripture-highlight" data-note="Tudo o que já vivemos, cada oração, cada abraço e cada lágrima de amor na madrugada provam que o que vem de Deus permanece para sempre.">Tudo sofre, tudo crê, tudo espera, tudo suporta</span>.”
-        </p>
-        <div class="scripture-ref">1 Coríntios 13:4-7</div>
-
-        <div class="scripture-note-box" id="scripture-note-box">
-          ✨ <strong>No nosso amor:</strong> Desde quando você começou a orar por mim em silêncio, Deus já ensinava a gente a esperar o tempo certo dEle com paciência e doçura.
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. GALERIA DE MOMENTOS & O QUE EU ADMIRO EM VOCÊ (AS 5 FOTOS) -->
+    <div class="divider" aria-hidden="true">♥</div>
     <section class="section" id="momentos">
       <div class="section-header">
-        <span class="section-tag">Nossas Memórias &amp; Quem Você É</span>
-        <h2 class="section-title">Cada Foto, Um Motivo Para Te Amar</h2>
-        <p class="section-desc">Clique em qualquer foto para ampliar ou no coraçãozinho para celebrar cada detalhe seu que me faz ser tão apaixonado por você.</p>
+        <span class="section-tag">Nosso álbum</span>
+        <h2 class="section-title">Você pelos meus olhos</h2>
+        <p class="section-desc">Guardei um bilhetinho em cada coração. Abre, meu amor?</p>
       </div>
-
+      <div class="keepsakes">
+        <details>
+          <summary><img src="assets/verde.jpg" alt="Ana Luiza de vestido verde na festa" width="940" height="1600">Você de verde</summary>
+          <p>Ana, eu ia falar do vestido verde, mas aí você sorriu e eu esqueci o que ia dizer kkkkk. Você tá linda demais, meu amor.</p>
+        </details>
+        <details>
+          <summary><img src="assets/sorriso.jpg" alt="Ana Luiza sorrindo de vestido azul" width="1200" height="1600">Esse sorrisinho</summary>
+          <p>Você inclina a cabeça só um pouquinho e abre esse sorrisão. E lá vou eu, sorrindo sozinho pra tela do celular outra vez.</p>
+        </details>
+        <details>
+          <summary><img src="assets/olhar.jpg" alt="Ana Luiza de óculos" width="1200" height="1600">Seu olhar</summary>
+          <p>Por trás desses óculos estão os olhos que eu procurei quando te disse “eu te amo” pela primeira vez de pertinho. Até hoje dá um friozinho na barriga.</p>
+        </details>
+        <details class="hands">
+          <summary><img src="assets/maos.jpg" alt="Nossas mãos formando um coração" width="1080" height="1080">Nossas mãos</summary>
+          <p>Cada um fez metade de um coração. Agora fiquei com saudade de segurar sua mão de verdade, como na Caminhada Pra Cristo. Quero caminhar assim com você por muitos e muitos anos. ♥</p>
+        </details>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">As nossas lembranças</h2>
+        <p class="section-desc">Toque nas fotos para ampliar e nos corações para espalhar amor.</p>
+      </div>
       <div class="memories-grid">
 
         <!-- FOTO 1: O Amor que ela tem por Cristo (todos os dias servir a Ele) -->
@@ -275,12 +166,80 @@
 
       </div>
     </section>
+    <section class="soundtrack">
+      <div class="featured-song-card">
+        <div class="song-top">
+          <div class="song-cover-wrap">
+            <img src="assets/capa-musica.jpg" alt="Cheiro de Mar - José Jr" class="song-cover" />
+            <span class="song-Wave-badge">♪ Tocando</span>
+          </div>
+          <div class="song-details">
+            <span class="song-label">A Música Que Lembra Nós Dois</span>
+            <h3 class="song-name">Cheiro de Mar</h3>
+            <p class="song-author">José Jr</p>
+          </div>
+          <button class="music-btn" id="hero-play-btn" aria-label="Tocar ou pausar">
+            <svg id="hero-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+        </div>
 
-    <!-- 4. LINHA DO TEMPO DOS MARCOS -->
+        <div class="song-controls">
+          <div class="progress-container" id="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="time-row">
+            <span id="current-time">0:00</span>
+            <span id="duration-time">5:49</span>
+          </div>
+        </div>
+
+        <div class="song-lyric-ticker" id="lyric-ticker">
+          “O nosso amor tem cheiro de mar, tem tons de verde água sem fim...”
+        </div>
+
+        <div class="yt-toggle-row">
+          <button type="button" class="btn-link-subtle" id="toggle-yt-btn">
+            🎬 Ver vídeo completo com letra (YouTube)
+          </button>
+        </div>
+
+        <div class="yt-embed-box" id="yt-embed-box">
+          <iframe id="yt-iframe" width="100%" height="220" title="Cheiro de Mar - José Jr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. VERSÍCULO BÍBLICO (1 CORÍNTIOS 13:4-7) -->
+    <section class="section" id="versiculo">
+      <div class="section-header">
+        <span class="section-tag">A Base de Tudo</span>
+        <h2 class="section-title">O amor que eu quero viver com você</h2>
+        <p class="section-desc">Toque nas partes destacadas do versículo para ver como eu enxergo esse amor em nós dois.</p>
+      </div>
+
+      <div class="scripture-card">
+        <p class="scripture-verse">
+          “<span class="scripture-highlight active" data-note="Desde quando você começou a orar por mim em silêncio, Deus já ensinava a gente a esperar o tempo certo dEle com paciência e doçura.">O amor é paciente, o amor é bondoso</span>. Não inveja, não se vangloria, não se orgulha.
+          <span class="scripture-highlight" data-note="O jeito que você cuida das pessoas que você ama e espalha bondade por onde passa mostra a beleza de Cristo em você.">Não maltrata, não procura seus interesses</span>, não se ira facilmente, não guarda rancor.
+          O amor não se alegra com a injustiça, mas <span class="scripture-highlight" data-note="Servir a Jesus todos os dias ao seu lado na igreja e caminhar na verdade dEle é a maior alegria da minha vida.">se alegra com a verdade</span>.
+          <span class="scripture-highlight" data-note="Tudo o que já vivemos, cada oração, cada abraço e cada lágrima de amor na madrugada provam que o que vem de Deus permanece para sempre.">Tudo sofre, tudo crê, tudo espera, tudo suporta</span>.”
+        </p>
+        <div class="scripture-ref">1 Coríntios 13:4-7</div>
+
+        <div class="scripture-note-box" id="scripture-note-box">
+          ✨ <strong>No nosso amor:</strong> Desde quando você começou a orar por mim em silêncio, Deus já ensinava a gente a esperar o tempo certo dEle com paciência e doçura.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GALERIA DE MOMENTOS & O QUE EU ADMIRO EM VOCÊ (AS 5 FOTOS) -->
     <section class="section" id="linha-do-tempo">
       <div class="section-header">
         <span class="section-tag">Nossos Capítulos</span>
-        <h2 class="section-title">Pequenos Grandes Marcos de Nós Dois</h2>
+        <h2 class="section-title">Nossa história, capítulo por capítulo</h2>
         <p class="section-desc">Momentos que ficaram gravados pra sempre na minha memória (e dica: preste atenção porque já já tem um quiz sobre eles! 👀).</p>
       </div>
 
@@ -336,7 +295,7 @@
     <section class="section" id="quiz-section">
       <div class="section-header">
         <span class="section-tag">Desafio do Amor</span>
-        <h2 class="section-title">Mini-Quiz: Você Lembra de Tudo?</h2>
+        <h2 class="section-title">Você lembra, meu amor?</h2>
         <p class="section-desc">Acerte as 5 perguntinhas sobre a nossa história para destravar o selo dourado da sua carta especial!</p>
       </div>
 
@@ -355,8 +314,8 @@
     <!-- 6. GRAN FINALE: O ENVELOPE SELADO E A CARTA DO GABRIEL -->
     <section class="section" id="carta-section">
       <div class="section-header">
-        <span class="section-tag">Gran Finale</span>
-        <h2 class="section-title">Uma Carta Aberta do Meu Coração</h2>
+        <span class="section-tag">Só para você</span>
+        <h2 class="section-title">Uma carta do meu coração</h2>
         <p class="section-desc" id="envelope-subtitle">Acerte todas as 5 perguntas do Mini-Quiz acima para destravar o selo dourado e abrir a sua carta!</p>
       </div>
 
@@ -412,7 +371,7 @@
 
           <div class="letter-actions">
             <button class="btn-primary" id="celebrate-love-btn">
-              ❤️ Clique aqui se você também me ama!
+              ♥ Quero mais coraçõezinhos!
             </button>
             <p class="love-response-msg" id="love-response-msg">
               ✨ Eu te amo muito, Ana Luiza! Que Deus abençoe sempre a nossa caminhada juntos! 🤍✝✨

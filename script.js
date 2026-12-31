@@ -1,147 +1,63 @@
-// =========================================================
-// 1. SISTEMA DE PARTÍCULAS (LUZES DOURADAS, PÉTALAS E CORAÇÕES)
-// =========================================================
-const canvas = document.getElementById('particles-canvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
-let burstParticlesList = [];
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-class AmbientParticle {
-  constructor() {
-    this.reset(true);
-  }
-
-  reset(initial = false) {
-    this.x = Math.random() * canvas.width;
-    this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
-    this.size = Math.random() * 4 + 2;
-    this.speedY = -(Math.random() * 0.45 + 0.15);
-    this.speedX = (Math.random() - 0.5) * 0.35;
-    this.opacity = Math.random() * 0.45 + 0.15;
-    this.type = Math.random() > 0.35 ? 'gold' : 'heart';
-    this.angle = Math.random() * Math.PI * 2;
-    this.spin = (Math.random() - 0.5) * 0.015;
-  }
-
-  update() {
-    this.y += this.speedY;
-    this.x += this.speedX + Math.sin(this.angle) * 0.2;
-    this.angle += this.spin;
-
-    if (this.y < -20 || this.x < -20 || this.x > canvas.width + 20) {
-      this.reset(false);
-    }
-  }
-
-  draw() {
-    ctx.save();
-    ctx.translate(this.x, this.y);
-    ctx.rotate(this.angle);
-    ctx.globalAlpha = this.opacity;
-
-    if (this.type === 'gold') {
-      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 2);
-      grad.addColorStop(0, '#E5C17B');
-      grad.addColorStop(1, 'rgba(229, 193, 123, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(0, 0, this.size * 2, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      drawMiniHeart(ctx, 0, 0, this.size * 2.2, '#D98B95');
-    }
-
-    ctx.restore();
-  }
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const sky = document.querySelector('#sky');
+for (let i = 0; i < 28; i++) {
+  const heart = document.createElement('span');
+  heart.textContent = i % 3 ? '♥' : '♡';
+  heart.style.left = (i * 37 % 100) + '%';
+  heart.style.fontSize = (12 + i % 5 * 5) + 'px';
+  heart.style.animationDuration = (15 + i % 9) + 's';
+  heart.style.animationDelay = -(i * 7.37 % 21) + 's';
+  sky.append(heart);
 }
 
-function drawMiniHeart(context, x, y, size, color) {
-  context.fillStyle = color;
-  context.beginPath();
-  const topCurveHeight = size * 0.3;
-  context.moveTo(x, y + topCurveHeight);
-  context.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
-  context.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
-  context.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
-  context.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
-  context.closePath();
-  context.fill();
-}
-
-// Partículas de explosão comemorativa (quando acerta quiz, abre carta, etc.)
 function spawnHeartBurst(x, y, count = 28) {
-  const colors = ['#B86B77', '#E5C17B', '#D98B95', '#6B8E7B', '#C59B5F'];
+  if (reducedMotion.matches) return;
   for (let i = 0; i < count; i++) {
-    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-    const speed = Math.random() * 5 + 2;
-    burstParticlesList.push({
-      x,
-      y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 1.8,
-      size: Math.random() * 8 + 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      alpha: 1,
-      gravity: 0.08,
-      rotation: Math.random() * Math.PI
+    const heart = document.createElement('span');
+    heart.className = 'burst';
+    heart.setAttribute('aria-hidden', 'true');
+    heart.textContent = i % 5 ? '♥' : '✦';
+    const angle = i * 2 * Math.PI / count;
+    const radius = 45 + Math.random() * 125;
+    const dx = radius * Math.cos(angle);
+    const dy = radius * Math.sin(angle);
+    Object.assign(heart.style, {
+      left: x + 'px', top: y + 'px', fontSize: (14 + Math.random()*20) + 'px',
+      color: ['#d3194e','#ff839d','#f04864','#ffb5c9'][i % 4]
     });
+    document.body.append(heart);
+    heart.animate([
+      { transform: 'scale(.2)' },
+      { transform: `translate(${dx*.7}px,${dy*.7-35}px) scale(1.2)`, opacity: 1, offset: .38 },
+      { transform: `translate(${dx}px,${dy+35}px) rotate(${dx}deg) scale(.4)`, opacity: 0 }
+    ], {duration: 800 + Math.random()*550, easing: 'ease-out'}).onfinish = () => heart.remove();
   }
 }
 
-for (let i = 0; i < 38; i++) {
-  particles.push(new AmbientParticle());
-}
+const notes = [
+  'Meu lugar favorito é pertinho de você.',
+  'Eu amo o jeitinho que você sorri.',
+  'Sua fé me aproxima de Jesus.',
+  'Seu cuidado faz meu coração descansar.',
+  'Que sorte a minha de segurar sua mão!'
+];
+let note = 0;
+document.querySelector('#kiss').addEventListener('click', event => {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.classList.add("touched");
+  spawnHeartBurst(rect.x + rect.width/2, rect.y + rect.height/2, 40);
+  note = (note + 1) % notes.length;
+  document.querySelector('figcaption').textContent = notes[note];
+});
+document.querySelectorAll('header a, #topo a').forEach(link => {
+  link.addEventListener('click', e => spawnHeartBurst(e.clientX, e.clientY, 16));
+});
 
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  particles.forEach((p) => {
-    p.update();
-    p.draw();
-  });
-
-  for (let i = burstParticlesList.length - 1; i >= 0; i--) {
-    const b = burstParticlesList[i];
-    b.x += b.vx;
-    b.y += b.vy;
-    b.vy += b.gravity;
-    b.alpha -= 0.016;
-
-    if (b.alpha <= 0) {
-      burstParticlesList.splice(i, 1);
-      continue;
-    }
-
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, b.alpha);
-    ctx.translate(b.x, b.y);
-    ctx.rotate(b.rotation);
-    drawMiniHeart(ctx, 0, 0, b.size, b.color);
-    ctx.restore();
-  }
-
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-// =========================================================
-// 2. MÚSICA ("CHEIRO DE MAR - JOSÉ JR") & BOAS-VINDAS
-// =========================================================
 const audio = document.getElementById('bg-audio');
-const welcomeOverlay = document.getElementById('welcome-overlay');
-const startJourneyBtn = document.getElementById('start-journey-btn');
 const heroPlayBtn = document.getElementById('hero-play-btn');
 const floatingPlayBtn = document.getElementById('floating-play-btn');
 const heroPlayIcon = document.getElementById('hero-play-icon');
 const floatingPlayIcon = document.getElementById('floating-play-icon');
-const floatingDisc = document.getElementById('floating-disc');
 const progressBar = document.getElementById('progress-bar');
 const progressContainer = document.getElementById('progress-container');
 const currentTimeEl = document.getElementById('current-time');
@@ -174,12 +90,12 @@ setInterval(() => {
 function updateMusicUI(isPlaying) {
   heroPlayIcon.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
   floatingPlayIcon.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
-  if (isPlaying) {
-    floatingDisc.classList.add('playing');
-  } else {
-    floatingDisc.classList.remove('playing');
-  }
+  floatingPlayBtn.setAttribute('aria-pressed', String(isPlaying));
+  document.querySelector('.song-Wave-badge').hidden = !isPlaying;
 }
+
+updateMusicUI(false);
+audio.volume = 0.85;
 
 function toggleMusic() {
   if (audio.paused) {
@@ -189,19 +105,6 @@ function toggleMusic() {
     updateMusicUI(false);
   }
 }
-
-startJourneyBtn.addEventListener('click', (e) => {
-  welcomeOverlay.classList.add('hidden');
-  document.body.classList.remove('locked');
-  spawnHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 32);
-
-  audio.volume = 0.85;
-  audio.play().then(() => {
-    updateMusicUI(true);
-  }).catch(() => {
-    updateMusicUI(false);
-  });
-});
 
 heroPlayBtn.addEventListener('click', toggleMusic);
 floatingPlayBtn.addEventListener('click', toggleMusic);
@@ -239,12 +142,12 @@ toggleYtBtn.addEventListener('click', () => {
   if (isOpen) {
     audio.pause();
     updateMusicUI(false);
-    if (!ytIframe.src || ytIframe.src === window.location.href) {
+    if (!ytIframe.hasAttribute('src')) {
       ytIframe.src = 'https://www.youtube.com/embed/OC1VhrzkxSM?rel=0';
     }
     toggleYtBtn.textContent = '✕ Fechar vídeo do YouTube e voltar ao áudio da página';
   } else {
-    ytIframe.src = '';
+    ytIframe.removeAttribute('src');
     toggleYtBtn.textContent = '🎬 Ver vídeo completo com letra (YouTube)';
   }
 });
@@ -429,7 +332,7 @@ quizNextBtn.addEventListener('click', () => {
     currentQuizIndex++;
     renderQuiz();
   } else {
-    document.getElementById('carta-section').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('carta-section').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     setTimeout(() => openEnvelope(), 700);
   }
 });
@@ -470,7 +373,7 @@ function openEnvelope(event) {
     envelopeStatusBanner.classList.add('locked-warning');
     envelopeStatusBanner.innerHTML = '<span>🔒</span> <span>Ei, sem pular etapas kkkk! Responda todas as 5 perguntas do Quiz acima primeiro! ❤️</span>';
     setTimeout(() => {
-      document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('quiz-section').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
     }, 900);
     return;
   }
@@ -487,7 +390,7 @@ function openEnvelope(event) {
 
   setTimeout(() => {
     letterPaper.classList.add('visible');
-    letterPaper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    letterPaper.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
   }, 650);
 }
 
@@ -501,4 +404,14 @@ celebrateLoveBtn.addEventListener('click', (e) => {
     spawnHeartBurst(window.innerWidth * 0.25, window.innerHeight * 0.4, 35);
     spawnHeartBurst(window.innerWidth * 0.75, window.innerHeight * 0.4, 35);
   }, 300);
+});
+
+document.querySelectorAll('.keepsakes summary').forEach(summary => {
+
+  summary.addEventListener('click', event => {
+    if (summary.parentElement.open) return;
+    const box = summary.getBoundingClientRect();
+    spawnHeartBurst(event.clientX || box.left + box.width / 2,
+      event.clientY || box.bottom - 30, summary.closest('.hands') ? 55 : 24);
+  });
 });
