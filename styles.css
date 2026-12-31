@@ -1297,12 +1297,13 @@ figcaption {display:grid;place-items:center;text-align:center;min-height:3.5em;f
 .soundtrack {display:grid;place-items:center}
 .scripture-card,.quiz-card,.featured-song-card {background:#fffdf9ed;border:1px solid #e6b4b7;box-shadow:0 20px 60px #a9304912}
 #sky,.burst {position:fixed;pointer-events:none;user-select:none}
-#sky {inset:0;overflow:hidden}
-#sky span {position:absolute;top:100%;color:#eb5375;animation:rise linear infinite}
+#sky {inset:0;overflow:hidden;display:none}
+#sky.active {display:block}
+#sky.active span {position:absolute;top:100%;color:#e12655;animation:rise linear infinite}
 @keyframes rise {
   from {transform:translateY(5vh) rotate(-18deg);opacity:0}
-  15%,80% {opacity:.28}
-  50% {transform:translate(38px,-55vh) rotate(22deg);opacity:.14}
+  12%,88% {opacity:.55}
+  50% {transform:translate(38px,-55vh) rotate(22deg);opacity:.32}
   to {transform:translateY(-110vh) rotate(-16deg);opacity:0}
 }
 .burst {z-index:3000;line-height:1;width:1em;text-align:center;margin:-.5em}
@@ -1323,8 +1324,7 @@ figcaption {display:grid;place-items:center;text-align:center;min-height:3.5em;f
 }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
-  *,*::before,*::after {animation:none!important;transition:none!important}
-  #sky {display:none}
+  *:not(#sky span),*::before,*::after {animation:none!important;transition:none!important}
 }
 
 /* Mantém a música ao alcance durante a leitura. */
@@ -1399,4 +1399,29 @@ header {
 }
 @media(max-width:760px) {
   .keepsakes {grid-template-columns:1fr;max-width:390px}
+}
+#motion {
+  cursor:pointer;
+  background:transparent;
+  color:var(--rose-dark);
+  border:0;
+  padding:10px 4px;
+  font:600 14px var(--font-sans);
+}
+#motion[aria-pressed=true] {color:#c21d49}
+#motion[aria-pressed=false] {text-decoration:line-through}
+@media(max-width:1000px) {nav {display:none}}
+@media(max-width:430px) {
+  #floating-play-btn {padding:10px 8px;gap:2px;font-size:12px}
+  #motion {font-size:12px}
+  .monogram {font-size:26px}
+}
+#sky.paused span {animation-play-state:paused}
+@media(max-width:760px) {
+  #sky span:nth-child(n+17) {display:none}
+  #sky span {font-size:min(7vw,28px)!important}
+}
+@media(max-width:760px) {
+  header,.featured-song-card,.lightbox {backdrop-filter:none}
+  header {background:#fff7f3f5}
 }

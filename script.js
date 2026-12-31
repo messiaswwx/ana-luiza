@@ -1,17 +1,38 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const sky = document.querySelector('#sky');
-for (let i = 0; i < 28; i++) {
+const motion = document.querySelector('#motion');
+let heartsEnabled;
+function setHearts(enabled) {
+  heartsEnabled = enabled;
+  sky.classList.toggle('active', enabled);
+  motion.setAttribute('aria-pressed', String(enabled));
+  motion.title = enabled ? 'Pausar corações' : 'Ativar corações';
+}
+setHearts(!reducedMotion.matches);
+reducedMotion.addEventListener('change', () => setHearts(!reducedMotion.matches));
+motion.addEventListener('click', () => {
+  setHearts(!heartsEnabled);
+  const box = motion.getBoundingClientRect();
+  spawnHeartBurst(box.left + box.width / 2, box.bottom);
+});
+
+for (let i = 0; i < 32; i++) {
   const heart = document.createElement('span');
   heart.textContent = i % 3 ? '♥' : '♡';
   heart.style.left = (i * 37 % 100) + '%';
-  heart.style.fontSize = (12 + i % 5 * 5) + 'px';
-  heart.style.animationDuration = (15 + i % 9) + 's';
+  heart.style.fontSize = (20 + i % 5 * 5) + 'px';
+  heart.style.animationDuration = (8 + i % 6) + 's';
   heart.style.animationDelay = -(i * 7.37 % 21) + 's';
   sky.append(heart);
 }
 
+document.addEventListener("visibilitychange", () => sky.classList.toggle("paused", document.hidden));
+const compactScreen = matchMedia("(max-width: 760px)");
+
 function spawnHeartBurst(x, y, count = 28) {
-  if (reducedMotion.matches) return;
+  if (!heartsEnabled || document.hidden) return;
+  const limit = compactScreen.matches ? 24 : 48;
+  count = Math.min(count, limit - document.querySelectorAll(".burst").length);
   for (let i = 0; i < count; i++) {
     const heart = document.createElement('span');
     heart.className = 'burst';
